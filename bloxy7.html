@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceeff">
+<title>Bloxy 7</title>
+<style>
+:root{--accent:#3187e8;--accent2:#8fc8ff;--bg:#eaf4ff;--ink:#17283d;--muted:#63758b;--glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.75);--shadow:0 18px 55px rgba(40,100,160,.14)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0%,rgba(255,255,255,.95),transparent 32%),linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--accent2) 35%,white));min-height:100vh;padding-bottom:105px;transition:background .3s,color .3s}
+body[data-theme="white"]{--bg:#f5f7fb;--accent:#64748b;--accent2:#dce3ed;--ink:#202938;--muted:#697586}
+body[data-theme="blue"]{--bg:#dceeff;--accent:#2583e8;--accent2:#8fc8ff;--ink:#17283d;--muted:#63758b}
+body[data-theme="purple"]{--bg:#eee5ff;--accent:#8b5cf6;--accent2:#c4a9ff;--ink:#2c2044;--muted:#76658e}
+body[data-theme="green"]{--bg:#e2f7ec;--accent:#249b68;--accent2:#9be0bd;--ink:#17372a;--muted:#617d6d}
+body[data-theme="dark"]{--bg:#101827;--accent:#65aaff;--accent2:#263e60;--ink:#edf5ff;--muted:#a7b8ce;--glass:rgba(25,39,59,.62);--line:rgba(255,255,255,.13);--shadow:0 18px 55px rgba(0,0,0,.28)}
+button,input,select{font:inherit}button{cursor:pointer}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid var(--line);box-shadow:var(--shadow)}
+header{max-width:1120px;margin:auto;padding:22px 22px 8px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.bear{width:54px;height:54px;border-radius:19px;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.35));border:1px solid white;box-shadow:0 8px 25px #438bd533;position:relative}.bear:after{content:"";position:absolute;width:23px;height:9px;border-radius:9px 9px 3px 3px;background:#2478d5;top:8px;left:17px;transform:rotate(-8deg);border:1px solid #fff8}
+h1{font-size:22px;margin:0;letter-spacing:-.7px}.tagline{font-size:12px;color:var(--muted);margin-top:2px}
+.top-actions{display:flex;gap:9px}.icon-btn,.pill,.primary,.secondary{border:1px solid var(--line);border-radius:15px;padding:10px 14px;color:var(--ink);background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 5px 18px #244a7010}
+main{max-width:1120px;margin:auto;padding:12px 22px}
+.hero{border-radius:30px;padding:28px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px;overflow:hidden;position:relative}.hero h2{font-size:clamp(28px,5vw,48px);letter-spacing:-1.8px;line-height:1.05;margin:0 0 12px}.hero p{color:var(--muted);max-width:520px;line-height:1.55;margin:0 0 18px}.hero-art{font-size:clamp(90px,15vw,155px);text-align:center;filter:drop-shadow(0 14px 15px #397dc333);transform:rotate(-5deg)}
+.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,white));color:white;border:0;font-weight:700;padding:12px 17px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 2px 14px}.section-head h3{margin:0;font-size:19px}.muted{color:var(--muted);font-size:13px}
+.search-wrap{display:flex;gap:9px;margin:18px 0}.search{flex:1;min-width:0;border-radius:16px;padding:13px 15px;border:1px solid var(--line);background:var(--glass);color:var(--ink);outline:none;backdrop-filter:blur(16px)}.search::placeholder{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.app-card{border-radius:22px;padding:16px;min-width:0}.app-top{display:flex;align-items:center;gap:12px}.app-icon{width:54px;height:54px;flex:none;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,rgba(255,255,255,.9),color-mix(in srgb,var(--accent2) 35%,transparent));border:1px solid var(--line)}.app-card h4{margin:0 0 3px;font-size:16px}.app-card p{font-size:13px;color:var(--muted);line-height:1.45;min-height:38px}.meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.card-actions{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px}.download{font-size:12px;text-decoration:none;color:white;background:var(--accent);padding:9px 12px;border-radius:12px;font-weight:700}.like{border:0;background:transparent;color:var(--muted);font-size:14px;padding:7px}.like.active{color:#e34d78}
+.empty{padding:28px;text-align:center;border-radius:20px;color:var(--muted);grid-column:1/-1}
+.bottom-nav{position:fixed;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);width:min(650px,calc(100% - 24px));padding:9px;border-radius:24px;display:flex;justify-content:space-around;gap:4px}.nav-btn{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 4px;border-radius:16px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav-btn span:first-child{font-size:20px}.nav-btn.active{background:color-mix(in srgb,var(--accent) 17%,transparent);color:var(--accent);font-weight:800}
+.modal{position:fixed;inset:0;background:#07142688;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:min(480px,100%);padding:22px;border-radius:24px}.modal-box h3{margin-top:0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}.field input,.field select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{font-size:12px;line-height:1.5;color:var(--muted);padding:12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,transparent);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .5fr;padding:22px}.hero-art{font-size:90px}}
+@media(max-width:520px){header{padding:16px}.top-actions .label{display:none}main{padding:10px 14px}.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:1fr}.app-card p{min-height:0}.section-head{margin-top:22px}}
+</style>
+</head>
+<body data-theme="blue">
+<header>
+  <div class="brand"><div class="bear" aria-label="Oso polar con gorra azul">🐻‍❄️</div><div><h1>Bloxy 7</h1><div class="tagline">Tu rincón de apps y juegos</div></div></div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" title="Cambiar tema">🎨 <span class="label">Tema</span></button>
+    <button class="icon-btn" id="adminBtn" title="Panel de administración">⚙️ <span class="label">Panel</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero glass">
+    <div><h2>Descubre algo<br>nuevo.</h2><p>Aplicaciones y juegos en un solo lugar. Explora el catálogo de Bloxy 7.</p><button class="primary" id="exploreBtn">Explorar catálogo →</button></div>
+    <div class="hero-art">🐻‍❄️</div>
+  </section>
+  <div class="search-wrap"><input class="search" id="search" type="search" placeholder="🔎  Buscar apps y juegos..." aria-label="Buscar"></div>
+  <div class="section-head"><h3 id="sectionTitle">Destacados</h3><span class="muted" id="count"></span></div>
+  <section class="grid" id="catalog"></section>
+  <section class="glass" id="community" style="display:none;border-radius:22px;padding:22px;margin-top:16px">
+    <h3>💬 Comunidad Bloxy 7</h3><p class="muted">Únete al Discord para compartir novedades y conversar con la comunidad.</p>
+    <a class="download" id="discordLink" href="#" target="_blank" rel="noopener noreferrer">Abrir Discord ↗</a>
+    <p class="muted" style="margin-bottom:0">Configura tu invitación de Discord en el código, buscando DISCORD_INVITE.</p>
+  </section>
+  <footer>🐻‍❄️ Bloxy 7 · Descarga con cuidado y revisa siempre el origen de los archivos.</footer>
+</main>
+<nav class="bottom-nav glass" aria-label="Navegación principal">
+  <button class="nav-btn active" data-tab="home"><span>⌂</span>Inicio</button>
+  <button class="nav-btn" data-tab="apps"><span>▦</span>Apps</button>
+  <button class="nav-btn" data-tab="games"><span>🎮</span>Juegos</button>
+  <button class="nav-btn" data-tab="likes"><span>♥</span>Likes</button>
+  <button class="nav-btn" data-tab="community"><span>☻</span>Discord</button>
+</nav>
+<div class="modal" id="themeModal"><div class="modal-box glass"><h3>🎨 Personaliza Bloxy 7</h3><div class="field"><label for="themeSelect">Elige un tema</label><select id="themeSelect"><option value="blue">Azul hielo</option><option value="white">Blanco</option><option value="purple">Morado</option><option value="green">Verde</option><option value="dark">Oscuro</option></select></div><div class="modal-actions"><button class="secondary close-modal">Cerrar</button></div></div></div>
+<div class="modal" id="adminModal"><div class="modal-box glass"><h3>⚙️ Panel de publicación</h3><p class="muted">Añade una ficha al catálogo de esta demostración.</p>
+  <form id="appForm">
+    <div class="field"><label for="appName">Nombre</label><input id="appName" required maxlength="45" placeholder="Nombre de la app o juego"></div>
+    <div class="field"><label for="appType">Categoría</label><select id="appType"><option value="apps">App</option><option value="games">Juego</option></select></div>
+    <div class="field"><label for="appIcon">Emoji / icono</label><input id="appIcon" maxlength="4" value="📦"></div>
+    <div class="field"><label for="appDesc">Descripción</label><input id="appDesc" required maxlength="120" placeholder="¿Qué hace esta aplicación?"></div>
+    <div class="field"><label for="appVersion">Versión</label><input id="appVersion" maxlength="20" placeholder="1.0"></div>
+    <div class="field"><label for="appUrl">Enlace HTTPS de descarga</label><input id="appUrl" type="url" required placeholder="https://..."></div>
+    <div class="notice">Esta es una maqueta local: las publicaciones solo aparecen en este navegador. No sube ni aloja APKs y el panel no tiene autenticación segura. Para una tienda pública se necesita servidor, inicio de sesión de administrador y revisión de archivos.</div>
+    <div class="modal-actions"><button type="button" class="secondary close-modal">Cancelar</button><button class="primary" type="submit">Añadir ficha</button></div>
+  </form>
+</div></div>
+<script>
+const DISCORD_INVITE = "https://discord.gg/PEGA-TU-INVITACION";
+const starterApps = [
+ {id:"demo1",name:"Bloxy Companion",type:"apps",icon:"🐻‍❄️",desc:"La app de ejemplo de la comunidad Bloxy 7.",version:"1.0",url:"",likes:0},
+ {id:"demo2",name:"Pixel Adventure",type:"games",icon:"🕹️",desc:"Un juego de ejemplo para mostrar cómo se verá el catálogo.",version:"1.0",url:"",likes:0},
+ {id:"demo3",name:"Notas rápidas",type:"apps",icon:"📝",desc:"Organiza tus ideas con una interfaz sencilla.",version:"1.0",url:"",likes:0}
+];
+let apps = JSON.parse(localStorage.getItem("bloxyApps") || "null") || starterApps;
+let liked = JSON.parse(localStorage.getItem("bloxyLikes") || "[]");
+let tab = "home";
+const $ = s => document.querySelector(s);
+const catalog = $("#catalog");
+function save(){localStorage.setItem("bloxyApps",JSON.stringify(apps));localStorage.setItem("bloxyLikes",JSON.stringify(liked))}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("#search").value.trim().toLowerCase();
+ let list=apps.filter(a=>(tab==="home"||tab==="likes"||a.type===tab)&&(tab!=="likes"||liked.includes(a.id))&&(`${a.name} ${a.desc}`.toLowerCase().includes(q)));
+ $("#sectionTitle").textContent=({home:"Destacados",apps:"Aplicaciones",games:"Juegos",likes:"Tus likes",community:"Comunidad"})[tab];
+ $("#count").textContent=list.length+" elementos";
+ $("#community").style.display=tab==="community"?"block":"none";
+ catalog.style.display=tab==="community"?"none":"grid";
+ catalog.innerHTML=list.length?list.map(a=>`<article class="app-card glass"><div class="app-top"><div class="app-icon">${safeText(a.icon||"📦")}</div><div><h4>${safeText(a.name)}</h4><div class="meta"><span>${a.type==="games"?"🎮 Juego":"▦ App"}</span><span>v${safeText(a.version||"1.0")}</span></div></div></div><p>${safeText(a.desc)}</p><div class="card-actions"><button class="like ${liked.includes(a.id)?"active":""}" data-like="${safeText(a.id)}">${liked.includes(a.id)?"♥":"♡"} ${a.likes||0}</button>${a.url?`<a class="download" href="${safeText(a.url)}" target="_blank" rel="noopener noreferrer">Ver descarga ↗</a>`:`<span class="muted">Próximamente</span>`}</div></article>`).join(""):`<div class="empty glass">No encontramos resultados. Prueba otra búsqueda.</div>`;
+}
+function setTab(next){tab=next;document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===next));render()}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+$("#search").addEventListener("input",render);
+$("#exploreBtn").addEventListener("click",()=>{setTab("apps");window.scrollTo({top:300,behavior:"smooth"})});
+$("#themeBtn").addEventListener("click",()=>$("#themeModal").classList.add("show"));
+$("#adminBtn").addEventListener("click",()=>$("#adminModal").classList.add("show"));
+document.querySelectorAll(".close-modal").forEach(b=>b.addEventListener("click",()=>b.closest(".modal").classList.remove("show")));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+$("#themeSelect").addEventListener("change",e=>{document.body.dataset.theme=e.target.value;localStorage.setItem("bloxyTheme",e.target.value)});
+catalog.addEventListener("click",e=>{const b=e.target.closest("[data-like]");if(!b)return;const id=b.dataset.like;liked=liked.includes(id)?liked.filter(x=>x!==id):[...liked,id];save();render()});
+$("#appForm").addEventListener("submit",e=>{
+ e.preventDefault();const url=$("#appUrl").value.trim();
+ try{const parsed=new URL(url);if(parsed.protocol!=="https:")throw new Error()}catch{alert("Usa un enlace HTTPS válido.");return}
+ const item={id:"user-"+Date.now(),name:$("#appName").value.trim(),type:$("#appType").value,icon:$("#appIcon").value.trim()||"📦",desc:$("#appDesc").value.trim(),version:$("#appVersion").value.trim()||"1.0",url,likes:0};
+ apps.unshift(item);save();$("#appForm").reset();$("#adminModal").classList.remove("show");setTab(item.type);alert("Ficha añadida en este navegador.");
+});
+$("#discordLink").href=DISCORD_INVITE;
+const savedTheme=localStorage.getItem("bloxyTheme");if(savedTheme){document.body.dataset.theme=savedTheme;$("#themeSelect").value=savedTheme}
+render();
+</script>
+</body>
+</html>
